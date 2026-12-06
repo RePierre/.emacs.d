@@ -1,4 +1,4 @@
-;;; init --- Summary
+;;; init --- Summary  -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 (let ((file-name (expand-file-name "config.el" user-emacs-directory)))
@@ -58,6 +58,7 @@
 (require 'init-elfeed)
 (require 'init-org-re-reveal)
 (require 'init-emacs-eye-candy)
+(require 'init-emms)
 
 (let ((file-name (expand-file-name "after-init.el" user-emacs-directory)))
   (when (file-exists-p file-name)
