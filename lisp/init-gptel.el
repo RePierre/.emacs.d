@@ -31,6 +31,10 @@
 	  :host "api.mistral.ai"
 	  :endpoint "/v1/chat/completions"
 	  :protocol "https"
+          :models '("mistral-small"
+                    "mistral-medium"
+                    "mistral-large"
+                    "mistral-xlarge")
 	  :key (rp/gptel-mistral-api-key))
 	rp/gptel-copilot-backend
 	(gptel-make-gh-copilot "Copilot"
