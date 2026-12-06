@@ -1,4 +1,4 @@
-;;; quail-romanian-standard.el --- Quail package for inputting Romanian characters -*-coding: utf-8;-*-
+;;; quail-romanian-standard.el --- Quail package for inputting Romanian characters -*-coding: utf-8; lexical-binding: t; -*-
 
 ;; Keywords: input method, romanian standard
 

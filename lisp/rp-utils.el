@@ -1,4 +1,4 @@
-;;; rp-utils.el --- Utility functions for my Emacs configuration  -*-coding: utf-8;-*-
+;;; rp-utils.el --- Utility functions for my Emacs configuration  -*-coding: utf-8; lexical-binding: t; -*-
 
 ;; Keywords: Emacs, utility functions
 
