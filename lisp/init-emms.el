@@ -4,11 +4,14 @@
 (use-package emms
   :defer t
   :init
+  (defvar-keymap rp/emms-radio-prefix-map
+    :doc "Prefix map for EMMS radio stations."
+    "l" #'rp/emms-radio)
   (defvar-keymap rp/emms-prefix-map
     :doc "Prefix map for EMMS."
-    "l" #'rp/emms-radio
+    "r" rp/emms-radio-prefix-map
     "s" #'emms-stop)
-  :bind-keymap ("C-c r" . rp/emms-prefix-map)
+  :bind-keymap ("C-c e" . rp/emms-prefix-map)
   :config
   (unless (executable-find "vlc")
     (error "VLC is not installed or is not in Emacs' `exec-path'"))
