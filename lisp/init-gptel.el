@@ -4,10 +4,10 @@
 
 (require 'auth-source)
 
-(defvar rp/gptel-mistral-backend nil
+(defcustom rp/gptel-mistral-backend nil
   "Mistral backend used by `gptel'.")
 
-(defvar rp/gptel-copilot-backend nil
+(defcustom rp/gptel-copilot-backend nil
   "Copilot backend used by `gptel'.")
 
 (defun rp/gptel-mistral-api-key ()
@@ -31,10 +31,12 @@
 	  :host "api.mistral.ai"
 	  :endpoint "/v1/chat/completions"
 	  :protocol "https"
-          :models '("mistral-small"
+          :models '("mistral-tiny"
+		    "mistral-small"
                     "mistral-medium"
                     "mistral-large"
-                    "mistral-xlarge")
+		    "codestral"
+                    "mistral-8x7b")
 	  :key (rp/gptel-mistral-api-key))
 	rp/gptel-copilot-backend
 	(gptel-make-gh-copilot "Copilot"
