@@ -1,6 +1,11 @@
 ;;; init-elfeed.el --- Initialize elfeed -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;; Code:
+
+(defcustom rp/elfeed-db-directory
+  "~/org/elfeed/elfeed-db/"
+  "The path of the elfeed database directory.")
+
 (defun rp/elfeed-start()
   "Start `elfeed' and call `elfeed-search-update' to bootstrap `elfeed-goodies'."
   (interactive)
@@ -32,7 +37,7 @@
   :init
   (require 'rp-rss-utils)
   (setq elfeed-feeds (rp/load-elfeed-feeds)
-	elfeed-db-directory "~/org/elfeed/elfeed-db/")
+	elfeed-db-directory rp/elfeed-db-directory)
   :bind (:map global-map
 	      ("C-c rn" . rp/elfeed-start)
 	      :map elfeed-search-mode-map
@@ -41,6 +46,7 @@
 	 (elfeed-show-mode . rp/elfeed-show-item)))
 
 (defun rp/setup-elfeed-goodies()
+  "Setup elfeed-goodies."
   (progn
     (elfeed-goodies/setup)
     (when (and (daemonp) (not (rp/running-on-wsl)))
