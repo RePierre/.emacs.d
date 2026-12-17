@@ -101,11 +101,11 @@
 ;; Use `Zen' as the default browser when running in `Windows Subsystem for Linux'
 (defun rp/browse-url-zen-browser(url &rest ARGS)
   "Browse URL using Zen browser from Windows when running under WSL.
-  This function calls `shell-command' to pass
-  URL to the Firefox browser located at
-  `/mnt/c/Program\\ Files/Zen\\ Browser/zen.exe'.
 
-  The second argument ARGS is present to maintain compatibility."
+This function calls `shell-command' to pass URL to the Firefox browser
+located at `/mnt/c/Program\\ Files/Zen\\ Browser/zen.exe'.
+
+The second argument ARGS is present to maintain compatibility."
   (progn
     (message "Browsing URL [%s] using Zen browser." url)
     (shell-command
