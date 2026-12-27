@@ -7,9 +7,16 @@
   (defvar-keymap rp/emms-radio-prefix-map
     :doc "Prefix map for EMMS radio stations."
     "l" #'rp/emms-radio)
+  (defvar-keymap rp/emms-local-music-prefix-map
+    :doc "Prefix map for playing local tracks using EMMS."
+    "d" #'emms-play-directory-tree
+    "f" #'emms-play-file
+    "p" #'emms-play-playlist)
   (defvar-keymap rp/emms-prefix-map
     :doc "Prefix map for EMMS."
     "r" rp/emms-radio-prefix-map
+    "l" rp/emms-local-music-prefix-map
+    "p" #'emms-pause
     "s" #'emms-stop)
   :bind-keymap ("C-c e" . rp/emms-prefix-map)
   :config
