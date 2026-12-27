@@ -8,6 +8,7 @@
 (use-package nxml-mode
   :defer t
   :ensure nil
+  :hook (nxml-mode . display-line-numbers-mode)
   :mode ("\\.\\(xml\\|xsd\\|wsdl\\)\\'"))
 
 (provide 'init-xml)
